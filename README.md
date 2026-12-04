@@ -8,7 +8,7 @@ Inspired by [omgapnt/ClaudeUsage](https://github.com/omgapnt/ClaudeUsage).
 
 ## ✨ Features
 
-- **Dock tile** — live 5-hour session percentage remaining, with the weekly percentage and session reset time in the subtitle. Refreshes every 30 seconds by default (configurable from 15 s to 5 min).
+- **Dock tile** — live 5-hour session percentage remaining, with the weekly percentage and session reset time in the subtitle. On plans with no 5-hour session limit (e.g. Ultra), the tile shows the weekly percentage and weekly reset time instead. Refreshes every 30 seconds by default (configurable from 15 s to 5 min).
 - **Details page** — click the tile (or run the `Claude Usage Dock` command) for a full breakdown: session limit, 7-day all-model limit, and per-model weekly limits, each with a progress bar and reset time. Refresh from the command bar (Enter or Ctrl+R); account configuration is under More (Ctrl+K).
 - **Low-quota alert** — the tile icon gains a red alert badge when the session drops below a configurable threshold (20% by default), and a Windows toast notification fires the first time it crosses (can be turned off).
 - **Burn-rate estimate** — the details page projects when your session hits 0% at the current pace, based on a rolling local snapshot log.
@@ -56,7 +56,8 @@ Then open Command Palette (`Win+Alt+Space`) → **Settings → Dock** → add th
 | Tile shows | Meaning |
 |---|---|
 | `74% session left` / `91% week · resets 14:00` | Normal operation — session %, weekly %, and when the 5-hour window resets |
-| Red alert badge on the icon | The session is below your alert threshold (a toast also fires once per dip) |
+| `89% week left` / `Resets Sat 1:00 AM` | Plans with no 5-hour session limit (e.g. Ultra): weekly % and when the week resets |
+| Red alert badge on the icon | The session (or, with no session limit, the week) is below your alert threshold (a toast also fires once per dip) |
 | `Not signed in to Claude Code` | No local token found — sign in to Claude Code |
 | `Session expired — sign in to Claude Code` | The token expired **and** automatic refresh failed — sign in again |
 | `Rate limited — retrying soon` | Anthropic returned 429 and there's no recent snapshot to show; clears on its own |
@@ -67,7 +68,7 @@ Then open Command Palette (`Win+Alt+Space`) → **Settings → Dock** → add th
 
 Open it by clicking the dock tile or running **Claude Usage Dock** from Command Palette search. The page has three sections, switched by the tab buttons at the top of the card:
 
-- **Usage** — progress bars for the **5-hour session** window, the **weekly (all models)** cap, and any **per-model weekly caps** (e.g. Opus), each showing percent remaining and its reset time ("Resets in 4 hr 39 min", or the concrete moment when it's more than a day out). Bars turn amber below 25% remaining and red below 10% so a limit that's close stands out. The session row gains a projection of when it runs out at your current pace once ~15 minutes of history exists.
+- **Usage** — progress bars for the **5-hour session** window, the **weekly (all models)** cap, and any **per-model weekly caps** (e.g. Opus), each showing percent remaining and its reset time ("Resets in 4 hr 39 min", or the concrete moment when it's more than a day out). Bars turn amber below 25% remaining and red below 10% so a limit that's close stands out. The session row gains a projection of when it runs out at your current pace once ~15 minutes of history exists. On plans with no 5-hour limit, the session row is left out.
 - **Breakdown** — what's using your limits, computed from the local history log: weekly-quota burn over the last 24 hours, your daily average, your busiest weekday/time slot, a pace projection for the weekly cap, and per-model usage. Approximate, and local to this machine — usage from other devices only shows up in the percentages, not the statistics.
 - **Heatmap** — a monthly GitHub-style calendar: five week rows by weekday columns, month labels, a WK column of week totals, a month total, and a Less→More color legend. Cells shade by how much of the weekly quota was burned that day. Appears after ~6 hours of collected history and fills out over the weeks.
 

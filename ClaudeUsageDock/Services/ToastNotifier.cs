@@ -13,13 +13,20 @@ namespace ClaudeUsageDock.Services;
 internal static class ToastNotifier
 {
     /// <summary>Fires the "session running low" toast with the remaining percent and reset time.</summary>
-    public static void ShowLowQuota(int sessionLeftPercent, DateTimeOffset resetsAtLocal)
+    public static void ShowLowQuota(int sessionLeftPercent, DateTimeOffset resetsAtLocal) =>
+        Show(Strings.Get("Toast_LowQuotaTitle"), Strings.Format("Toast_LowQuotaBody", sessionLeftPercent, resetsAtLocal.ToString("t")));
+
+    /// <summary>Fires the "weekly limit running low" toast, for plans without a 5-hour session window.</summary>
+    public static void ShowLowWeeklyQuota(int weeklyLeftPercent, string resetsAtText) =>
+        Show(Strings.Get("Toast_LowWeeklyTitle"), Strings.Format("Toast_LowQuotaBody", weeklyLeftPercent, resetsAtText));
+
+    private static void Show(string titleText, string bodyText)
     {
         try
         {
             // Localized strings get XML-escaped: a translation is data here, not markup.
-            var title = SecurityElement.Escape(Strings.Get("Toast_LowQuotaTitle"));
-            var body = SecurityElement.Escape(Strings.Format("Toast_LowQuotaBody", sessionLeftPercent, resetsAtLocal.ToString("t")));
+            var title = SecurityElement.Escape(titleText);
+            var body = SecurityElement.Escape(bodyText);
 
             var xml = new XmlDocument();
             xml.LoadXml($"""

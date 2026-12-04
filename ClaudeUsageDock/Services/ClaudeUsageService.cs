@@ -12,15 +12,21 @@ public sealed record ModelUsage(string DisplayName, double PercentUsed, DateTime
 /// One successful reading of the usage API: how much of the 5-hour session and
 /// 7-day windows remain (as percentages), when each resets, any per-model weekly
 /// limits, plus the plan type read from the local credentials file.
+/// The session fields are null on plans with no 5-hour limit (the API returns
+/// <c>five_hour: null</c>, e.g. Ultra); the UI then leads with the weekly limit.
 /// </summary>
 public sealed record ClaudeUsageSnapshot(
-    double SessionRemainingPercent,
+    double? SessionRemainingPercent,
     double WeeklyRemainingPercent,
-    DateTimeOffset SessionResetsAt,
+    DateTimeOffset? SessionResetsAt,
     DateTimeOffset WeeklyResetsAt,
     IReadOnlyList<ModelUsage> PerModelWeekly,
     string PlanType,
-    DateTimeOffset RetrievedAt);
+    DateTimeOffset RetrievedAt)
+{
+    /// <summary>False on plans without a 5-hour session window; the weekly limit is then the headline number.</summary>
+    public bool HasSessionLimit => SessionRemainingPercent is not null;
+}
 
 /// <summary>
 /// Why a fetch produced (or didn't produce) a snapshot. The dock tile and details
@@ -293,6 +299,7 @@ public sealed class ClaudeUsageService : IDisposable
     /// Maps the API's shape (<c>five_hour</c>/<c>seven_day</c> objects with a
     /// used-percent <c>utilization</c>, plus a <c>limits</c> array whose
     /// <c>weekly_scoped</c> entries are per-model caps) onto the snapshot record.
+    /// <c>five_hour</c> is optional: plans without a session limit send it as null.
     /// Utilization is inverted here: the API reports percent used, the UI shows
     /// percent remaining.
     /// </summary>
@@ -306,11 +313,19 @@ public sealed class ClaudeUsageService : IDisposable
         // throw) when the response is valid JSON but the wrong shape, so the caller's
         // JsonException catch maps it to UnexpectedResponse instead of letting it
         // escape the refresh path and crash the host.
-        var fiveHour = RequireObject(root, "five_hour");
         var sevenDay = RequireObject(root, "seven_day");
-
-        var sessionUsedPercent = RequireDouble(fiveHour, "utilization");
         var weeklyUsedPercent = RequireDouble(sevenDay, "utilization");
+
+        // No 5-hour window on this plan (null or absent): leave the session fields
+        // null. A five_hour that is present but malformed is still a shape error.
+        double? sessionRemainingPercent = null;
+        DateTimeOffset? sessionResetsAt = null;
+        if (root.GetPropertyOrNull("five_hour") is not null)
+        {
+            var fiveHour = RequireObject(root, "five_hour");
+            sessionRemainingPercent = Math.Clamp(100 - RequireDouble(fiveHour, "utilization"), 0, 100);
+            sessionResetsAt = ParseResetTime(fiveHour.GetPropertyOrNull("resets_at")?.GetString());
+        }
 
         var perModel = new List<ModelUsage>();
         if (root.TryGetProperty("limits", out var limits) && limits.ValueKind == JsonValueKind.Array)
@@ -343,9 +358,9 @@ public sealed class ClaudeUsageService : IDisposable
         }
 
         return new ClaudeUsageSnapshot(
-            SessionRemainingPercent: Math.Clamp(100 - sessionUsedPercent, 0, 100),
+            SessionRemainingPercent: sessionRemainingPercent,
             WeeklyRemainingPercent: Math.Clamp(100 - weeklyUsedPercent, 0, 100),
-            SessionResetsAt: ParseResetTime(fiveHour.GetPropertyOrNull("resets_at")?.GetString()),
+            SessionResetsAt: sessionResetsAt,
             WeeklyResetsAt: ParseResetTime(sevenDay.GetPropertyOrNull("resets_at")?.GetString()),
             PerModelWeekly: perModel,
             PlanType: planType,
