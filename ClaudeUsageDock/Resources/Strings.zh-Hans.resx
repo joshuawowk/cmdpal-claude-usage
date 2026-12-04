@@ -91,9 +91,9 @@
   <data name="Setting_Choice_1Minute" xml:space="preserve"><value>1 分钟</value></data>
   <data name="Setting_Choice_5Minutes" xml:space="preserve"><value>5 分钟</value></data>
   <data name="Setting_Threshold_Title" xml:space="preserve"><value>低配额警报阈值</value></data>
-  <data name="Setting_Threshold_Desc" xml:space="preserve"><value>当会话剩余低于此比例时，将磁贴切换为警报图标</value></data>
-  <data name="Setting_Toast_Title" xml:space="preserve"><value>会话余量不足时通知</value></data>
-  <data name="Setting_Toast_Desc" xml:space="preserve"><value>会话用量首次跌破警报阈值时显示 Windows 通知</value></data>
+  <data name="Setting_Threshold_Desc" xml:space="preserve"><value>当磁贴上显示的额度（会话，或无会话限制方案中的本周）剩余低于此比例时，将磁贴切换为警报图标</value></data>
+  <data name="Setting_Toast_Title" xml:space="preserve"><value>用量不足时通知</value></data>
+  <data name="Setting_Toast_Desc" xml:space="preserve"><value>磁贴上显示的额度首次跌破警报阈值时显示 Windows 通知</value></data>
   <data name="Setting_Profile2Label_Title" xml:space="preserve"><value>第二个账户: 标签</value></data>
   <data name="Setting_Profile2Label_Desc" xml:space="preserve"><value>显示在其磁贴和命令中，例如“工作”</value></data>
   <data name="Setting_Profile2Path_Title" xml:space="preserve"><value>第二个账户: 凭据文件</value></data>

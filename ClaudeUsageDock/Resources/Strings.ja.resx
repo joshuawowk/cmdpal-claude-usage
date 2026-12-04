@@ -91,9 +91,9 @@
   <data name="Setting_Choice_1Minute" xml:space="preserve"><value>1 分</value></data>
   <data name="Setting_Choice_5Minutes" xml:space="preserve"><value>5 分</value></data>
   <data name="Setting_Threshold_Title" xml:space="preserve"><value>残量低下アラートのしきい値</value></data>
-  <data name="Setting_Threshold_Desc" xml:space="preserve"><value>セッションの残りがこの割合を下回ったらタイルをアラートアイコンに切り替える</value></data>
-  <data name="Setting_Toast_Title" xml:space="preserve"><value>セッションが残りわずかになったら通知</value></data>
-  <data name="Setting_Toast_Desc" xml:space="preserve"><value>セッション使用量が初めてしきい値を下回ったときに Windows 通知を表示する</value></data>
+  <data name="Setting_Threshold_Desc" xml:space="preserve"><value>タイルに表示中の上限（セッション、またはセッション上限のないプランでは週）の残りがこの割合を下回ったらタイルをアラートアイコンに切り替える</value></data>
+  <data name="Setting_Toast_Title" xml:space="preserve"><value>使用量が残りわずかになったら通知</value></data>
+  <data name="Setting_Toast_Desc" xml:space="preserve"><value>タイルに表示中の上限が初めてしきい値を下回ったときに Windows 通知を表示する</value></data>
   <data name="Setting_Profile2Label_Title" xml:space="preserve"><value>2 つ目のアカウント: ラベル</value></data>
   <data name="Setting_Profile2Label_Desc" xml:space="preserve"><value>タイルとコマンドに表示されます (例:「仕事」)</value></data>
   <data name="Setting_Profile2Path_Title" xml:space="preserve"><value>2 つ目のアカウント: 資格情報ファイル</value></data>

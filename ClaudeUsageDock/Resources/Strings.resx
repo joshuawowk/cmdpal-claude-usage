@@ -101,9 +101,9 @@
   <data name="Setting_Choice_1Minute" xml:space="preserve"><value>1 minute</value></data>
   <data name="Setting_Choice_5Minutes" xml:space="preserve"><value>5 minutes</value></data>
   <data name="Setting_Threshold_Title" xml:space="preserve"><value>Low-quota alert threshold</value></data>
-  <data name="Setting_Threshold_Desc" xml:space="preserve"><value>Switch the tile to the alert icon when less than this much of the session remains</value></data>
-  <data name="Setting_Toast_Title" xml:space="preserve"><value>Notify when the session runs low</value></data>
-  <data name="Setting_Toast_Desc" xml:space="preserve"><value>Show a Windows notification the first time session usage drops below the alert threshold</value></data>
+  <data name="Setting_Threshold_Desc" xml:space="preserve"><value>Switch the tile to the alert icon when less than this much of the limit shown on the tile remains (the session, or the week on plans without a session limit)</value></data>
+  <data name="Setting_Toast_Title" xml:space="preserve"><value>Notify when usage runs low</value></data>
+  <data name="Setting_Toast_Desc" xml:space="preserve"><value>Show a Windows notification the first time the limit shown on the tile drops below the alert threshold</value></data>
   <data name="Setting_Profile2Label_Title" xml:space="preserve"><value>Second account: label</value></data>
   <data name="Setting_Profile2Label_Desc" xml:space="preserve"><value>Shown in its dock tile and command, e.g. "Work"</value></data>
   <data name="Setting_Profile2Path_Title" xml:space="preserve"><value>Second account: credentials file</value></data>

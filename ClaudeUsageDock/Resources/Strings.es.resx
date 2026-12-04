@@ -91,9 +91,9 @@
   <data name="Setting_Choice_1Minute" xml:space="preserve"><value>1 minuto</value></data>
   <data name="Setting_Choice_5Minutes" xml:space="preserve"><value>5 minutos</value></data>
   <data name="Setting_Threshold_Title" xml:space="preserve"><value>Umbral de alerta de cuota baja</value></data>
-  <data name="Setting_Threshold_Desc" xml:space="preserve"><value>Cambiar el mosaico al icono de alerta cuando quede menos de esta parte de la sesión</value></data>
-  <data name="Setting_Toast_Title" xml:space="preserve"><value>Notificar cuando la sesión se agote</value></data>
-  <data name="Setting_Toast_Desc" xml:space="preserve"><value>Mostrar una notificación de Windows la primera vez que el uso de la sesión baje del umbral de alerta</value></data>
+  <data name="Setting_Threshold_Desc" xml:space="preserve"><value>Cambiar el mosaico al icono de alerta cuando quede menos de esta parte del límite mostrado en el mosaico (la sesión, o la semana en planes sin límite de sesión)</value></data>
+  <data name="Setting_Toast_Title" xml:space="preserve"><value>Notificar cuando el uso se agote</value></data>
+  <data name="Setting_Toast_Desc" xml:space="preserve"><value>Mostrar una notificación de Windows la primera vez que el límite mostrado en el mosaico baje del umbral de alerta</value></data>
   <data name="Setting_Profile2Label_Title" xml:space="preserve"><value>Segunda cuenta: etiqueta</value></data>
   <data name="Setting_Profile2Label_Desc" xml:space="preserve"><value>Se muestra en su mosaico y comando, p. ej. «Trabajo»</value></data>
   <data name="Setting_Profile2Path_Title" xml:space="preserve"><value>Segunda cuenta: archivo de credenciales</value></data>

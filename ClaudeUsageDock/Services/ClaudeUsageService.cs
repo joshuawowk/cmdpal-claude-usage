@@ -22,11 +22,7 @@ public sealed record ClaudeUsageSnapshot(
     DateTimeOffset WeeklyResetsAt,
     IReadOnlyList<ModelUsage> PerModelWeekly,
     string PlanType,
-    DateTimeOffset RetrievedAt)
-{
-    /// <summary>False on plans without a 5-hour session window; the weekly limit is then the headline number.</summary>
-    public bool HasSessionLimit => SessionRemainingPercent is not null;
-}
+    DateTimeOffset RetrievedAt);
 
 /// <summary>
 /// Why a fetch produced (or didn't produce) a snapshot. The dock tile and details

@@ -73,7 +73,7 @@ internal sealed class SettingsManager : JsonSettingsManager
     /// <summary>How often the provider's timer refreshes the dock tiles.</summary>
     public TimeSpan DockRefreshInterval => TimeSpan.FromSeconds(ParseOrDefault(_refreshInterval.Value, DefaultRefreshSeconds));
 
-    /// <summary>Session-remaining percentage below which the tile switches to the alert icon.</summary>
+    /// <summary>Remaining percentage of the tile's headline limit (session, or week on plans without one) below which the tile switches to the alert icon.</summary>
     public int LowQuotaThresholdPercent => ParseOrDefault(_lowQuotaThreshold.Value, DefaultThresholdPercent);
 
     /// <summary>Whether crossing the threshold also fires a Windows toast.</summary>
