@@ -1,3 +1,4 @@
+using System.Globalization;
 using ClaudeUsageDock.Pages;
 using ClaudeUsageDock.Resources;
 using ClaudeUsageDock.Services;
@@ -82,25 +83,54 @@ internal sealed class UsageDockBand
         }
 
         var snapshot = result.Snapshot;
-        var sessionLeft = (int)Math.Round(snapshot.SessionRemainingPercent);
         var weeklyLeft = (int)Math.Round(snapshot.WeeklyRemainingPercent);
-        var resetsLocal = snapshot.SessionResetsAt.ToLocalTime();
-        var lowOnQuota = sessionLeft < _settings.LowQuotaThresholdPercent;
 
-        // Toast once per dip below the threshold; recovering (session reset)
-        // re-arms it for the next one.
-        if (lowOnQuota && !_lowQuotaNotified && _settings.LowQuotaToastEnabled)
+        // Plans without a 5-hour session window (the API sends five_hour: null)
+        // lead with the weekly limit instead: it's the only one that can run out.
+        // Keyed on the response, not the plan name, so it follows the account
+        // automatically if the session limit comes back.
+        if (snapshot.SessionRemainingPercent is not { } sessionRemaining || snapshot.SessionResetsAt is not { } sessionResetsAt)
         {
-            ToastNotifier.ShowLowQuota(sessionLeft, resetsLocal);
+            var weeklyResetsLocal = snapshot.WeeklyResetsAt.ToLocalTime();
+            var weeklyResetText = FormatWeekdayTime(weeklyResetsLocal);
+            var weeklyLow = weeklyLeft < _settings.LowQuotaThresholdPercent;
+            NotifyIfNewlyLow(weeklyLow, () => ToastNotifier.ShowLowWeeklyQuota(weeklyLeft, weeklyResetText));
+
+            ApplyTile(
+                title: Strings.Format("Tile_WeekLeft", weeklyLeft) + _titleSuffix,
+                subtitle: Strings.Format("Reset_AtTime", weeklyResetText),
+                lowOnQuota: weeklyLow);
+            return;
         }
 
-        _lowQuotaNotified = lowOnQuota;
+        var sessionLeft = (int)Math.Round(sessionRemaining);
+        var resetsLocal = sessionResetsAt.ToLocalTime();
+        var lowOnQuota = sessionLeft < _settings.LowQuotaThresholdPercent;
+        NotifyIfNewlyLow(lowOnQuota, () => ToastNotifier.ShowLowQuota(sessionLeft, resetsLocal));
 
         ApplyTile(
             title: Strings.Format("Tile_SessionLeft", sessionLeft) + _titleSuffix,
             subtitle: Strings.Format("Tile_Subtitle", weeklyLeft, resetsLocal.ToString("t")),
             lowOnQuota: lowOnQuota);
     }
+
+    /// <summary>
+    /// Toast once per dip below the threshold; recovering (a window reset)
+    /// re-arms it for the next one.
+    /// </summary>
+    private void NotifyIfNewlyLow(bool lowOnQuota, Action showToast)
+    {
+        if (lowOnQuota && !_lowQuotaNotified && _settings.LowQuotaToastEnabled)
+        {
+            showToast();
+        }
+
+        _lowQuotaNotified = lowOnQuota;
+    }
+
+    /// <summary>"Sat 2:00 PM" / "Sa 14:00": a weekly reset is days out, so a bare time would be ambiguous.</summary>
+    private static string FormatWeekdayTime(DateTimeOffset local) =>
+        local.ToString("ddd " + CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern, CultureInfo.CurrentCulture);
 
     /// <summary>Tile-sized (subtitle-length) failure text; the details page has the long-form versions.</summary>
     private static string DescribeFailure(UsageFetchOutcome outcome, int? statusCode) => outcome switch

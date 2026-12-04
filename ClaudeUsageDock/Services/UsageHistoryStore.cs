@@ -4,7 +4,7 @@ using Microsoft.CommandPalette.Extensions.Toolkit;
 namespace ClaudeUsageDock.Services;
 
 /// <summary>One logged sample: when it was taken and how much of each window remained.</summary>
-public sealed record UsagePoint(DateTimeOffset Timestamp, double SessionRemainingPercent, double WeeklyRemainingPercent);
+public sealed record UsagePoint(DateTimeOffset Timestamp, double? SessionRemainingPercent, double WeeklyRemainingPercent);
 
 /// <summary>
 /// Rolling local log of usage snapshots (CSV: unix-ms,session%,weekly%). Backs the
@@ -50,8 +50,10 @@ public sealed class UsageHistoryStore
 
             try
             {
+                // The session column is left empty on plans without a 5-hour window,
+                // so the burn estimate never sees a made-up session value.
                 var line = string.Create(CultureInfo.InvariantCulture,
-                    $"{snapshot.RetrievedAt.ToUnixTimeMilliseconds()},{snapshot.SessionRemainingPercent:F1},{snapshot.WeeklyRemainingPercent:F1}");
+                    $"{snapshot.RetrievedAt.ToUnixTimeMilliseconds()},{snapshot.SessionRemainingPercent?.ToString("F1", CultureInfo.InvariantCulture)},{snapshot.WeeklyRemainingPercent:F1}");
                 File.AppendAllText(_filePath, line + Environment.NewLine);
                 _lastAppend = snapshot.RetrievedAt;
 
@@ -97,16 +99,29 @@ public sealed class UsageHistoryStore
         }
     }
 
-    /// <summary>Parses one CSV line; null for anything malformed (bad lines are simply skipped).</summary>
+    /// <summary>
+    /// Parses one CSV line; null for anything malformed (bad lines are simply skipped).
+    /// An empty session column is valid and means the plan had no 5-hour window.
+    /// </summary>
     private static UsagePoint? ParseLine(string line)
     {
         var parts = line.Split(',');
         if (parts.Length != 3 ||
             !long.TryParse(parts[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out var unixMs) ||
-            !double.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var session) ||
             !double.TryParse(parts[2], NumberStyles.Float, CultureInfo.InvariantCulture, out var weekly))
         {
             return null;
+        }
+
+        double? session = null;
+        if (parts[1].Length > 0)
+        {
+            if (!double.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var parsedSession))
+            {
+                return null;
+            }
+
+            session = parsedSession;
         }
 
         return new UsagePoint(DateTimeOffset.FromUnixTimeMilliseconds(unixMs), session, weekly);

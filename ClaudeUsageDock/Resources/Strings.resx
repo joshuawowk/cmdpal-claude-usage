@@ -76,6 +76,7 @@
   <!-- UsageDockBand -->
   <data name="Tile_SessionLeft" xml:space="preserve"><value>{0}% session left</value></data>
   <data name="Tile_Subtitle" xml:space="preserve"><value>{0}% week · resets {1}</value></data>
+  <data name="Tile_WeekLeft" xml:space="preserve"><value>{0}% week left</value></data>
   <data name="TileFail_NotSignedIn" xml:space="preserve"><value>Not signed in to Claude Code</value></data>
   <data name="TileFail_TokenExpired" xml:space="preserve"><value>Session expired — sign in to Claude Code</value></data>
   <data name="TileFail_RateLimited" xml:space="preserve"><value>Rate limited — retrying soon</value></data>
@@ -86,6 +87,7 @@
 
   <!-- ToastNotifier -->
   <data name="Toast_LowQuotaTitle" xml:space="preserve"><value>Claude session running low</value></data>
+  <data name="Toast_LowWeeklyTitle" xml:space="preserve"><value>Claude weekly limit running low</value></data>
   <data name="Toast_LowQuotaBody" xml:space="preserve"><value>{0}% remaining · resets {1}</value></data>
 
   <!-- PowerCommandProvider -->

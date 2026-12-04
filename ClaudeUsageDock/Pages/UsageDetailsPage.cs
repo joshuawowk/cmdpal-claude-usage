@@ -200,10 +200,15 @@ internal sealed class UsageDetailsPage : ContentPage
     /// </summary>
     private void AppendUsageSection(JsonArray body, ClaudeUsageSnapshot snapshot)
     {
-        AddBar(body, Strings.Get("Bar_SessionLabel"), snapshot.SessionRemainingPercent, snapshot.SessionResetsAt);
-        if (DescribeBurnRate(snapshot) is { } burnNote)
+        // Plans without a 5-hour window (five_hour: null) get no session row;
+        // the weekly bars below are then the whole story.
+        if (snapshot is { SessionRemainingPercent: { } sessionRemaining, SessionResetsAt: { } sessionResetsAt })
         {
-            body.Add(SubtleText(burnNote, spacing: "Small"));
+            AddBar(body, Strings.Get("Bar_SessionLabel"), sessionRemaining, sessionResetsAt);
+            if (DescribeBurnRate(sessionRemaining, sessionResetsAt) is { } burnNote)
+            {
+                body.Add(SubtleText(burnNote, spacing: "Small"));
+            }
         }
 
         AddBar(body, Strings.Get("Bar_WeeklyAllModels"), snapshot.WeeklyRemainingPercent, snapshot.WeeklyResetsAt);
@@ -334,9 +339,13 @@ internal sealed class UsageDetailsPage : ContentPage
     }
 
     /// <summary>Projects when the session hits 0% from the last ~90 minutes of samples.</summary>
-    private string? DescribeBurnRate(ClaudeUsageSnapshot snapshot)
+    private string? DescribeBurnRate(double sessionRemainingPercent, DateTimeOffset sessionResetsAt)
     {
-        var points = _usageService.History.Load(TimeSpan.FromMinutes(90));
+        // Only samples that carried a session value; a span recorded while the
+        // plan had no 5-hour window would otherwise read as a gap or a jump.
+        var points = _usageService.History.Load(TimeSpan.FromMinutes(90))
+            .Where(p => p.SessionRemainingPercent is not null)
+            .ToList();
         if (points.Count < 2)
         {
             return null;
@@ -350,16 +359,16 @@ internal sealed class UsageDetailsPage : ContentPage
             return null; // Not enough spread to say anything credible.
         }
 
-        var burnPerHour = (oldest.SessionRemainingPercent - newest.SessionRemainingPercent) / elapsedHours;
+        var burnPerHour = (oldest.SessionRemainingPercent!.Value - newest.SessionRemainingPercent!.Value) / elapsedHours;
         if (burnPerHour < 1)
         {
             return null; // Flat or recovering — an estimate would be noise.
         }
 
-        var hoursLeft = snapshot.SessionRemainingPercent / burnPerHour;
+        var hoursLeft = sessionRemainingPercent / burnPerHour;
         var emptyAt = DateTimeOffset.UtcNow.AddHours(hoursLeft);
 
-        return emptyAt >= snapshot.SessionResetsAt
+        return emptyAt >= sessionResetsAt
             ? Strings.Get("Burn_LastsUntilReset")
             : Strings.Format("Burn_RunsOutAround", burnPerHour.ToString("F0"), emptyAt.ToLocalTime().ToString("t"));
     }

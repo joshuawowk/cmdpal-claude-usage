@@ -66,6 +66,7 @@
   <!-- UsageDockBand -->
   <data name="Tile_SessionLeft" xml:space="preserve"><value>セッション残り {0}%</value></data>
   <data name="Tile_Subtitle" xml:space="preserve"><value>週 {0}% · {1} にリセット</value></data>
+  <data name="Tile_WeekLeft" xml:space="preserve"><value>週の残り {0}%</value></data>
   <data name="TileFail_NotSignedIn" xml:space="preserve"><value>Claude Code にサインインしていません</value></data>
   <data name="TileFail_TokenExpired" xml:space="preserve"><value>セッション期限切れ — Claude Code にサインイン</value></data>
   <data name="TileFail_RateLimited" xml:space="preserve"><value>レート制限中 — まもなく再試行</value></data>
@@ -76,6 +77,7 @@
 
   <!-- ToastNotifier -->
   <data name="Toast_LowQuotaTitle" xml:space="preserve"><value>Claude セッションが残りわずか</value></data>
+  <data name="Toast_LowWeeklyTitle" xml:space="preserve"><value>Claude の週間上限が残りわずか</value></data>
   <data name="Toast_LowQuotaBody" xml:space="preserve"><value>残り {0}% · {1} にリセット</value></data>
 
   <!-- PowerCommandProvider -->
