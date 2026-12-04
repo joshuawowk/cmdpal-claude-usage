@@ -98,7 +98,9 @@ internal sealed class UsageDockBand
 
             ApplyTile(
                 title: Strings.Format("Tile_WeekLeft", weeklyLeft) + _titleSuffix,
-                subtitle: Strings.Format("Reset_AtTime", weeklyResetText),
+                // Countdown under a day ("Resets in 4 hr 12 min"), weekday + time beyond
+                // that; the refresh timer keeps the countdown current.
+                subtitle: UsageDetailsPage.FormatReset(snapshot.WeeklyResetsAt),
                 lowOnQuota: weeklyLow);
             return;
         }

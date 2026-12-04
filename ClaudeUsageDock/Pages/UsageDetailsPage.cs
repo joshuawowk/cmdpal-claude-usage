@@ -315,8 +315,9 @@ internal sealed class UsageDetailsPage : ContentPage
     /// <summary>
     /// "Resets in 4 hr 39 min" while it's less than a day away, otherwise the
     /// concrete moment ("Resets Sat 2:00 PM") — matching the reference UI.
+    /// Also used by the dock tile's weekly-only subtitle.
     /// </summary>
-    private static string FormatReset(DateTimeOffset resetsAt)
+    internal static string FormatReset(DateTimeOffset resetsAt)
     {
         var delta = resetsAt - DateTimeOffset.UtcNow;
         if (delta <= TimeSpan.Zero)
