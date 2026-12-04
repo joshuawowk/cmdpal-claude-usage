@@ -56,7 +56,7 @@ Then open Command Palette (`Win+Alt+Space`) → **Settings → Dock** → add th
 | Tile shows | Meaning |
 |---|---|
 | `74% session left` / `91% week · resets 14:00` | Normal operation — session %, weekly %, and when the 5-hour window resets |
-| `89% week left` / `Resets Sat 1:00 AM` | Plans with no 5-hour session limit (e.g. Ultra): weekly % and when the week resets |
+| `89% week left` / `Resets Fri 8:00 PM` | Plans with no 5-hour session limit (e.g. Ultra): weekly % and when the week resets |
 | Red alert badge on the icon | The session (or, with no session limit, the week) is below your alert threshold (a toast also fires once per dip) |
 | `Not signed in to Claude Code` | No local token found — sign in to Claude Code |
 | `Session expired — sign in to Claude Code` | The token expired **and** automatic refresh failed — sign in again |

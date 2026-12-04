@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- On plans with no session limit, the dock tile leads with the weekly limit (`89% week left` / `Resets Sat 1:00 AM`). The low-quota alert icon and toast then track the weekly limit, and the details page leaves out the 5-hour row and the session burn-rate note. This is detected from the usage response, not the plan name, so the tile switches back by itself if a session limit returns.
+- On plans with no session limit, the dock tile leads with the weekly limit (`89% week left` / `Resets Fri 8:00 PM`). The low-quota alert icon and toast then track the weekly limit, and the details page leaves out the 5-hour row and the session burn-rate note. This is detected from the usage response, not the plan name, so the tile switches back by itself if a session limit returns.
 - The alert-threshold and notification settings now describe the limit shown on the tile rather than only the session.
 - The history log leaves the session column empty when there is no session limit, so the burn-rate estimate never sees an invented session value.
 
